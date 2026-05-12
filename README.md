@@ -48,31 +48,53 @@ Visualization is handled by **Foxglove Studio** over a WebSocket bridge running 
 
 Raspberry Pi 4 and below support Ubuntu 22.04, so you can install ROS 2 Humble directly without Docker.
 
-Follow the official install guide: https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html
+**1. Install ROS 2 Humble**
 
-Once ROS 2 is installed, clone this repo into your home directory (where `ros2_ws` normally lives):
+Follow the official guide: https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html
+
+**2. Clone the repo into your home directory**
 
 ```bash
 cd ~
 git clone https://github.com/sudoVed/autonomous-mobile-robot.git
 ```
 
-This places `ros2_ws/` at `~/ros2_ws/`, which is where all the `--params-file` paths in the run commands point. If you clone it elsewhere you will need to update the `--params-file` paths in every run command accordingly.
+This places `ros2_ws/` at `~/autonomous-mobile-robot/ros2_ws/`, which is where all `--params-file ~/...` paths in the run commands point. If you clone it elsewhere you will need to update those paths accordingly.
 
-Install slam_toolbox and nav2:
+**3. Install all dependencies**
 
 ```bash
 sudo apt update
-sudo apt install ros-humble-slam-toolbox
-sudo apt install ros-humble-nav2-bringup ros-humble-nav2-planner ros-humble-nav2-map-server
+
+# SLAM, Nav2, visualization, and teleop
+sudo apt install -y \
+  ros-humble-slam-toolbox \
+  ros-humble-nav2-bringup \
+  ros-humble-nav2-planner \
+  ros-humble-nav2-map-server \
+  ros-humble-foxglove-bridge \
+  ros-humble-teleop-twist-keyboard \
+  python3-pip \
+  python3-rosdep
+
+# Python serial library (required by serial_bridge)
+pip3 install pyserial
+
+# Install build dependencies for workspace packages
+# (rplidar_ros and rf2o_laser_odometry are built from source)
+sudo rosdep init  # skip if already initialised
+rosdep update
+cd ~/autonomous-mobile-robot/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
 ```
 
-Build the workspace:
+**4. Build the workspace**
 
 ```bash
 cd ~/autonomous-mobile-robot/ros2_ws
 colcon build
 source install/setup.bash
+echo "source ~/autonomous-mobile-robot/ros2_ws/install/setup.bash" >> ~/.bashrc
 ```
 
 ---
@@ -81,14 +103,24 @@ source install/setup.bash
 
 The Raspberry Pi 5 does not support Ubuntu 22.04, so ROS 2 Humble must run inside a Docker container on top of Raspberry Pi OS.
 
-**First-time setup — create the container with the repo mounted:**
+**1. Install Docker on Raspberry Pi OS**
 
 ```bash
-# Clone the repo into your home directory first
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+# Log out and back in for the group change to take effect
+```
+
+**2. Clone the repo into your home directory**
+
+```bash
 cd ~
 git clone https://github.com/sudoVed/autonomous-mobile-robot.git
+```
 
-# Create the Docker container (run once)
+**3. Create the Docker container (run once)**
+
+```bash
 docker run -it \
   --name ros2humble \
   --privileged \
@@ -101,21 +133,33 @@ docker run -it \
 
 > Mounting the repo into `/root/` inside the container ensures all `--params-file ~/...` paths resolve correctly.
 
-**Inside the container, install dependencies and build:**
+**4. Inside the container — install dependencies and build**
 
 ```bash
 apt update
-apt install -y ros-humble-slam-toolbox \
-               ros-humble-nav2-bringup \
-               ros-humble-nav2-planner \
-               ros-humble-nav2-map-server \
-               ros-humble-rplidar-ros \
-               ros-humble-foxglove-bridge \
-               ros-humble-teleop-twist-keyboard \
-               python3-pip
+
+# SLAM, Nav2, visualization, teleop, and workspace build deps
+apt install -y \
+  ros-humble-slam-toolbox \
+  ros-humble-nav2-bringup \
+  ros-humble-nav2-planner \
+  ros-humble-nav2-map-server \
+  ros-humble-foxglove-bridge \
+  ros-humble-teleop-twist-keyboard \
+  python3-pip \
+  python3-rosdep \
+  libeigen3-dev
+
+# Python serial library (required by serial_bridge)
 pip3 install pyserial
 
+# Install build dependencies for workspace packages
+rosdep init  # skip if already initialised
+rosdep update
 cd /root/autonomous-mobile-robot/ros2_ws
+rosdep install --from-paths src --ignore-src -r -y
+
+# Build
 colcon build
 source install/setup.bash
 echo "source /root/autonomous-mobile-robot/ros2_ws/install/setup.bash" >> ~/.bashrc
