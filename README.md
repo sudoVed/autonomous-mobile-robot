@@ -191,7 +191,7 @@ Ctrl+B then arrow     # switch between panes
 
 ## ROS 2 Package Details
 
-### 1. `rplidar_ros`
+### 1. `rplidar_ros` [↗](https://github.com/slamtec/rplidar_ros)
 Publishes raw LiDAR scan data from the RPLIDAR A1.
 
 - **Topic published:** `/scan` (`sensor_msgs/LaserScan`)
@@ -204,7 +204,7 @@ Publishes raw LiDAR scan data from the RPLIDAR A1.
 
 ---
 
-### 2. `rf2o_laser_odometry`
+### 2. `rf2o_laser_odometry` [↗](https://github.com/MAPIRlab/rf2o_laser_odometry)
 Estimates the robot's pose by comparing consecutive LiDAR scans (scan matching). Does not require wheel encoders or IMU.
 
 - **Subscribes to:** `/scan`
