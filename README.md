@@ -246,8 +246,8 @@ A custom ROS 2 node that bridges `/cmd_vel` commands from the ROS stack to the A
 
 | Parameter | Default | Description |
 |---|---|---|
-| `port` | `/dev/ttyUSB0` | Serial port for Arduino |
-| `baud` | `9600` | Baud rate |
+| `port` | `/dev/ttyACM0` | Serial port for Arduino |
+| `baud` | `115200` | Baud rate |
 | `max_speed` | `0.5` | Max linear speed (m/s) |
 | `max_turn` | `1.0` | Max angular speed (rad/s) |
 | `watchdog_ms` | `500` | Stop timeout in milliseconds |
