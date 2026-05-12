@@ -408,15 +408,17 @@ Once you have covered the full area, save the map from a new terminal (or a free
 
 ```bash
 # Save the pose graph (for reloading into slam_toolbox later)
-ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGraph "{filename: '/root/my_map'}"
+ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGraph "{filename: '$HOME/my_map'}"
 
 # Save as a standard .pgm + .yaml map file (for nav2 and map_server)
-ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "name: {data: '/root/my_map'}"
+ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap "name: {data: '$HOME/my_map'}"
 # OR alternatively:
-ros2 run nav2_map_server map_saver_cli -f /root/my_map
+ros2 run nav2_map_server map_saver_cli -f $HOME/my_map
 ```
 
 This produces `my_map.pgm` (the map image) and `my_map.yaml` (metadata). Keep both files — they are required for navigation mode.
+
+> **If the path doesn't resolve correctly:** On Docker use `/root/my_map`, on native Ubuntu use `~/my_map`.
 
 ---
 
