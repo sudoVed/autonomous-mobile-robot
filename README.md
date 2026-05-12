@@ -319,6 +319,81 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 ---
 
+## Connecting to the Raspberry Pi (SSH)
+
+Make sure your computer and the Raspberry Pi are on the same network, then connect via SSH to send commands remotely.
+
+```bash
+ssh <username>@<ip_address>
+```
+
+The default username on Raspberry Pi OS is `pi`. For example: `ssh pi@192.168.1.42`
+
+---
+
+### Finding the Raspberry Pi's IP address
+
+**Option 1 — nmap (network scan)**
+
+Install nmap if not already installed:
+
+```bash
+# Ubuntu/Debian
+sudo apt install nmap
+
+# macOS
+brew install nmap
+
+# Windows
+# Download installer from https://nmap.org/download.html
+```
+
+First find your own machine's IP to determine the network range:
+
+```bash
+# Linux/macOS
+ip a        # look for your active interface (e.g. eth0, wlan0)
+# or
+ifconfig
+
+# Windows
+ipconfig     # look for IPv4 Address under your active adapter
+```
+
+Then scan the network (replace the range to match your IP, e.g. if your IP is `192.168.0.105` scan `192.168.0.0/24`):
+
+```bash
+nmap -sn 192.168.1.0/24
+```
+
+Look for a host named `raspberrypi` in the results, or identify it by MAC address prefix — `B8:27:EB` for Pi 3/4, `D8:3A:DD` for Pi 5.
+
+---
+
+**Option 2 — arp (faster, no install needed)**
+
+After the Pi has been on the network at least once:
+
+```bash
+arp -a
+```
+
+This lists all devices your machine has recently talked to. It does not show the name of the device, which is why nmap is preferred.
+
+---
+
+**Option 3 — ping the hostname directly**
+
+Raspberry Pi OS broadcasts its hostname over mDNS, so you can often skip the IP lookup entirely:
+
+```bash
+ssh pi@raspberrypi.local
+```
+
+This works on most local networks without needing to find the IP at all.
+
+---
+
 ## Running the Full Stack
 
 All commands assume you are inside the ROS 2 environment — either a Docker shell (`docker exec -it ros2humble bash`) or a native terminal with ROS 2 sourced. Use `tmux` to manage multiple terminals in a single SSH session.
