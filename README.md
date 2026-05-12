@@ -59,7 +59,7 @@ cd ~
 git clone https://github.com/sudoVed/autonomous-mobile-robot.git
 ```
 
-This places `ros2_ws/` at `~/autonomous-mobile-robot/ros2_ws/`, which is where all `--params-file ~/...` paths in the run commands point. If you clone it elsewhere you will need to update those paths accordingly.
+This places the repo at `~/autonomous-mobile-robot/`. The params files (`rf2o_params.yaml`, `slam_params.yaml`, `slam_localization_params.yaml`) live at the root of the repo, so all run commands reference them as `~/autonomous-mobile-robot/<file>.yaml`. If you clone the repo to a different location, update those paths in every run command accordingly.
 
 **3. Install all dependencies**
 
@@ -212,7 +212,7 @@ Estimates the robot's pose by comparing consecutive LiDAR scans (scan matching).
 - **Launch:**
   ```bash
   ros2 run rf2o_laser_odometry rf2o_laser_odometry_node --ros-args \
-    --params-file ~/rf2o_params.yaml
+    --params-file ~/autonomous-mobile-robot/rf2o_params.yaml
   ```
 
 ---
@@ -271,7 +271,7 @@ Handles both real-time SLAM mapping and localization on a pre-built map.
 - **Mapping mode:**
   ```bash
   ros2 run slam_toolbox async_slam_toolbox_node --ros-args \
-    --params-file ~/slam_params.yaml
+    --params-file ~/autonomous-mobile-robot/slam_params.yaml
   ```
 - **Save the map:**
   ```bash
@@ -281,7 +281,7 @@ Handles both real-time SLAM mapping and localization on a pre-built map.
 - **Localization mode (navigation):**
   ```bash
   ros2 run slam_toolbox localization_slam_toolbox_node --ros-args \
-    --params-file ~/slam_localization_params.yaml
+    --params-file ~/autonomous-mobile-robot/slam_localization_params.yaml
   ```
 
 ---
@@ -368,7 +368,7 @@ Estimates the robot's position by comparing consecutive LiDAR scans. Publishes p
 
 ```bash
 ros2 run rf2o_laser_odometry rf2o_laser_odometry_node --ros-args \
-  --params-file ~/rf2o_params.yaml
+  --params-file ~/autonomous-mobile-robot/rf2o_params.yaml
 ```
 
 ---
@@ -383,7 +383,7 @@ Builds the map in real time from `/scan` and `/odom`. The async mode is recommen
 
 ```bash
 ros2 run slam_toolbox async_slam_toolbox_node --ros-args \
-  --params-file ~/slam_params.yaml
+  --params-file ~/autonomous-mobile-robot/slam_params.yaml
 ```
 
 **Terminal 6 — Serial bridge**
@@ -430,7 +430,7 @@ Loads the saved map and continuously localizes the robot within it using incomin
 
 ```bash
 ros2 run slam_toolbox localization_slam_toolbox_node --ros-args \
-  --params-file ~/slam_localization_params.yaml
+  --params-file ~/autonomous-mobile-robot/slam_localization_params.yaml
 ```
 
 **Terminal 6 — Path planner**
