@@ -1,0 +1,12 @@
+Metadata-Version: 2.1
+Name: serial-bridge
+Version: 0.1.0
+Summary: Subscribes to /cmd_vel and sends motor commands to Arduino over serial.
+Home-page: UNKNOWN
+Maintainer: Ved
+Maintainer-email: you@email.com
+License: Apache-2.0
+Platform: UNKNOWN
+
+UNKNOWN
+

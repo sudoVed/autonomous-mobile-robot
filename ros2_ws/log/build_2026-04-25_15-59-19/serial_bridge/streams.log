@@ -1,0 +1,22 @@
+[0.594s] Invoking command in '/root/ros2_ws/src/serial_bridge': PYTHONPATH=/root/ros2_ws/build/serial_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/ros2_ws/install/serial_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/serial_bridge build --build-base /root/ros2_ws/build/serial_bridge/build install --record /root/ros2_ws/build/serial_bridge/install.log --single-version-externally-managed install_data
+[0.793s] running egg_info
+[0.793s] writing ../../build/serial_bridge/serial_bridge.egg-info/PKG-INFO
+[0.794s] writing dependency_links to ../../build/serial_bridge/serial_bridge.egg-info/dependency_links.txt
+[0.795s] writing entry points to ../../build/serial_bridge/serial_bridge.egg-info/entry_points.txt
+[0.797s] writing requirements to ../../build/serial_bridge/serial_bridge.egg-info/requires.txt
+[0.798s] writing top-level names to ../../build/serial_bridge/serial_bridge.egg-info/top_level.txt
+[0.802s] reading manifest file '../../build/serial_bridge/serial_bridge.egg-info/SOURCES.txt'
+[0.803s] writing manifest file '../../build/serial_bridge/serial_bridge.egg-info/SOURCES.txt'
+[0.803s] running build
+[0.803s] running build_py
+[0.803s] running install
+[0.804s] running install_lib
+[0.807s] running install_data
+[0.807s] copying launch/serial_bridge.launch.py -> /root/ros2_ws/install/serial_bridge/share/serial_bridge/launch
+[0.807s] running install_egg_info
+[0.809s] removing '/root/ros2_ws/install/serial_bridge/lib/python3.10/site-packages/serial_bridge-0.1.0-py3.10.egg-info' (and everything under it)
+[0.810s] Copying ../../build/serial_bridge/serial_bridge.egg-info to /root/ros2_ws/install/serial_bridge/lib/python3.10/site-packages/serial_bridge-0.1.0-py3.10.egg-info
+[0.810s] running install_scripts
+[0.833s] Installing serial_bridge_node script to /root/ros2_ws/install/serial_bridge/lib/serial_bridge
+[0.834s] writing list of installed files to '/root/ros2_ws/build/serial_bridge/install.log'
+[0.882s] Invoked command in '/root/ros2_ws/src/serial_bridge' returned '0': PYTHONPATH=/root/ros2_ws/build/serial_bridge/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/root/ros2_ws/install/serial_bridge/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/serial_bridge build --build-base /root/ros2_ws/build/serial_bridge/build install --record /root/ros2_ws/build/serial_bridge/install.log --single-version-externally-managed install_data

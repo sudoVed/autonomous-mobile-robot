@@ -1,0 +1,9 @@
+/root/ros2_ws/build/robot/CMakeFiles/uninstall.dir
+/root/ros2_ws/build/robot/CMakeFiles/robot_uninstall.dir
+/root/ros2_ws/build/robot/CMakeFiles/test.dir
+/root/ros2_ws/build/robot/CMakeFiles/edit_cache.dir
+/root/ros2_ws/build/robot/CMakeFiles/rebuild_cache.dir
+/root/ros2_ws/build/robot/CMakeFiles/list_install_components.dir
+/root/ros2_ws/build/robot/CMakeFiles/install.dir
+/root/ros2_ws/build/robot/CMakeFiles/install/local.dir
+/root/ros2_ws/build/robot/CMakeFiles/install/strip.dir

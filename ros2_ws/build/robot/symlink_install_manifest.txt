@@ -1,0 +1,17 @@
+/root/ros2_ws/install/robot/share/robot/urdf/robot.urdf
+/root/ros2_ws/install/robot/share/robot/launch/display_robot.launch.py
+/root/ros2_ws/install/robot/share/ament_index/resource_index/package_run_dependencies/robot
+/root/ros2_ws/install/robot/share/ament_index/resource_index/parent_prefix_path/robot
+/root/ros2_ws/install/robot/share/robot/environment/ament_prefix_path.sh
+/root/ros2_ws/install/robot/share/robot/environment/ament_prefix_path.dsv
+/root/ros2_ws/install/robot/share/robot/environment/path.sh
+/root/ros2_ws/install/robot/share/robot/environment/path.dsv
+/root/ros2_ws/install/robot/share/robot/local_setup.bash
+/root/ros2_ws/install/robot/share/robot/local_setup.sh
+/root/ros2_ws/install/robot/share/robot/local_setup.zsh
+/root/ros2_ws/install/robot/share/robot/local_setup.dsv
+/root/ros2_ws/install/robot/share/robot/package.dsv
+/root/ros2_ws/install/robot/share/ament_index/resource_index/packages/robot
+/root/ros2_ws/install/robot/share/robot/cmake/robotConfig.cmake
+/root/ros2_ws/install/robot/share/robot/cmake/robotConfig-version.cmake
+/root/ros2_ws/install/robot/share/robot/package.xml

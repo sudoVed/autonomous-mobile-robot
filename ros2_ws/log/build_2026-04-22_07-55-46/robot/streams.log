@@ -1,0 +1,44 @@
+[0.016s] Invoking command in '/root/ros2_ws/build/robot': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /root/ros2_ws/src/robot -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/root/ros2_ws/install/robot
+[0.100s] -- The C compiler identification is GNU 11.4.0
+[0.176s] -- The CXX compiler identification is GNU 11.4.0
+[0.186s] -- Detecting C compiler ABI info
+[0.259s] -- Detecting C compiler ABI info - done
+[0.269s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.269s] -- Detecting C compile features
+[0.269s] -- Detecting C compile features - done
+[0.273s] -- Detecting CXX compiler ABI info
+[0.348s] -- Detecting CXX compiler ABI info - done
+[0.357s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.358s] -- Detecting CXX compile features
+[0.358s] -- Detecting CXX compile features - done
+[0.361s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.497s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.569s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.599s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.698s] -- Added test 'lint_cmake' to check CMake code style
+[0.700s] -- Added test 'xmllint' to check XML markup files
+[0.705s] -- Configuring done
+[0.705s] -- Generating done
+[0.709s] -- Build files have been written to: /root/ros2_ws/build/robot
+[0.710s] Invoked command in '/root/ros2_ws/build/robot' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /root/ros2_ws/src/robot -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/root/ros2_ws/install/robot
+[0.711s] Invoking command in '/root/ros2_ws/build/robot': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /root/ros2_ws/build/robot -- -j4 -l4
+[0.745s] Invoked command in '/root/ros2_ws/build/robot' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /root/ros2_ws/build/robot -- -j4 -l4
+[0.746s] Invoking command in '/root/ros2_ws/build/robot': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /root/ros2_ws/build/robot
+[0.754s] -- Install configuration: ""
+[0.754s] -- Execute custom install script
+[0.754s] -- Symlinking: /root/ros2_ws/install/robot/share/ament_index/resource_index/package_run_dependencies/robot
+[0.762s] -- Symlinking: /root/ros2_ws/install/robot/share/ament_index/resource_index/parent_prefix_path/robot
+[0.770s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/environment/ament_prefix_path.sh
+[0.778s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/environment/ament_prefix_path.dsv
+[0.786s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/environment/path.sh
+[0.794s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/environment/path.dsv
+[0.801s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/local_setup.bash
+[0.809s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/local_setup.sh
+[0.817s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/local_setup.zsh
+[0.825s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/local_setup.dsv
+[0.833s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/package.dsv
+[0.840s] -- Symlinking: /root/ros2_ws/install/robot/share/ament_index/resource_index/packages/robot
+[0.848s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/cmake/robotConfig.cmake
+[0.856s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/cmake/robotConfig-version.cmake
+[0.864s] -- Symlinking: /root/ros2_ws/install/robot/share/robot/package.xml
+[0.873s] Invoked command in '/root/ros2_ws/build/robot' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /root/ros2_ws/build/robot
